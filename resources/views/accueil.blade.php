@@ -1,25 +1,21 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $nom }}</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
-    <header>
-        <h1>{{ $nom }}</h1>
-        <p>{{ $presentation }}</p>
-    </header>
+@extends('layout')
 
-    <main>
-        <h2>Nos formations</h2>
-        @foreach ($formations as $formation)
+@section('contenu')
+<header>
+    <h1>Bienvenue à l'Institut Teranga</h1>
+    <p>Une école qui forme aux métiers du numérique.</p>
+    <a class="bouton" href="#formations">Découvrir nos formations</a>
+</header>
+<main>
+    <h2 id="formations">Nos formations</h2>
+    <div class="grille">
+        @foreach ($formations as $slug => $formation)
             <article>
                 <h3>{{ $formation['titre'] }}</h3>
                 <p>{{ $formation['description'] }}</p>
+                <a class="bouton" href="{{ route('formation', $slug) }}">Voir la formation</a>
             </article>
         @endforeach
-    </main>
-</body>
-</html>
+    </div>
+</main>
+@endsection
